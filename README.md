@@ -43,9 +43,9 @@ python -m src.inference.main -h
 
 ### Data Preparation
 
-To train ISLA on your own data, your images must be preprocessed and converted in the TFRecord format. Use the `create_tfrecords` function in [this script](src/training/tfrecords/tfrecords_supervised.py).
+To train ISLA on your own data, your images must be preprocessed and converted in the TFRecord format. Use the `create_tfrecords` function in [this script](src/training/input_pipeline/tfrecords/tfrecords_supervised.py).
 
-For ISLA-MT, which supports unsupervised domain adaptation, you can additionally use the `create_tfrecords` function in [this script](src/training/tfrecords/tfrecords_unsupervised.py).
+For ISLA-MT, which supports unsupervised domain adaptation, you can additionally use the `create_tfrecords` function in [this script](src/training/input_pipeline/tfrecords/tfrecords_unsupervised.py).
 
 
 ### Fully-supervised training

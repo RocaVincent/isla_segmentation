@@ -159,12 +159,13 @@ class CustomSynthstrip:
         self,
         mri:nib.nifti1.Nifti1Image
     ) -> tuple[np.ndarray,np.ndarray]:
-        geom = sf.ImageGeometry(shape=mri.shape[:3], vox2world=mri.affine)
-        image = sf.Volume(mri.get_fdata(dtype=np.float32), geometry=geom)
+        geom = sf.ImageGeometry(shape=mri.shape, vox2world=mri.affine)
+        mri = np.asarray(mri.dataobj).astype(np.float32)
+        image = sf.Volume(mri, geometry=geom)
         
         # conform image and fit to shape with factors of 64
         conformed = image.conform(voxsize=1.0, dtype='float32', method='nearest', orientation='LIA').crop_to_bbox()
-        target_shape = np.clip(np.ceil(np.array(conformed.shape[:3]) / 64).astype(int) * 64, 192, 320)
+        target_shape = np.clip(np.ceil(np.array(conformed.shape) / 64).astype(int) * 64, 192, 320)
         conformed = conformed.reshape(target_shape)
         
         # normalize intensities

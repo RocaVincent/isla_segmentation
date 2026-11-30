@@ -20,14 +20,9 @@ class SinglePredictor_flipping:
         self.model = model
         self.input_shape = model.config['input_shape']
         self.deep_sup = model.config['deep_supervision']
-        # one volume in, flip-TTA built inside the graph
-        self.predict = tf.function(
-            self._predict,
-            input_signature=(tf.TensorSpec([1, None, None, None, 2], tf.float32),),
-            jit_compile=True,
-        )
 
-    def _predict(self, mri):
+    @tf.function(input_signature=(tf.TensorSpec(shape=(1,None,None,None,2), dtype='float32'),))
+    def predict(self, mri):
         x = tf.concat([mri, tf.reverse(mri, axis=[1])], axis=0)   # axis 1 = X (axis 0 is batch)
         preds = self.model(x, training=False)
         if self.deep_sup:
@@ -48,9 +43,10 @@ class MultiPredictor_flipping:
 
     # ---------- stage 1: CPU preprocessing (runs in a worker thread) ----------
     def preprocess(self, dwi_path, adc_path):
-        ref = nib.load(dwi_path)
+        ref = nib.squeeze_image(nib.load(dwi_path))
         dwi, brain_mask = self.synthstrip.skullstrip(ref)
-        adc = nib.load(adc_path).get_fdata(dtype=np.float32) * brain_mask
+        adc = nib.squeeze_image(nib.load(adc_path))
+        adc = np.asarray(adc.dataobj).astype(np.float32) * brain_mask
 
         dwi = nib.Nifti1Image(dwi, affine=ref.affine, header=ref.header)
         mask_nii = nib.Nifti1Image(brain_mask, affine=ref.affine, header=ref.header)

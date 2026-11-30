@@ -149,7 +149,7 @@ def train_meanTeacher(
         losses_supervised[epoch] = losses_supervised_epoch.mean()
         losses_consistency[epoch] = losses_consistency_epoch.mean()
         if verbose>=1:
-            logging.info(f"End epoch {epoch+1}/{n_epochs} -> loss_supervised = {losses_supervised[epoch]:.4f}, losses_consistency = {losses_consistency[epoch]:.4f}")
+            logging.info(f"End epoch {epoch+1}/{n_epochs} -> loss_supervised = {losses_supervised[epoch]:.4f}, loss_consistency = {losses_consistency[epoch]:.4f}")
 
     ### SAVING and final prompt ###
     save_model_config(student, f"{output_dir}/student_config.json")

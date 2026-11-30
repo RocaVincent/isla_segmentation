@@ -24,7 +24,6 @@ wget https://surfer.nmr.mgh.harvard.edu/docs/synthstrip/requirements/synthstrip.
 ```
 
 
-
 # Anaconda environment
 
 
